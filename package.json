@@ -1,6 +1,6 @@
 {
   "name": "nexit-site",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "scripts": {
     "css": "sass --no-source-map --style=compressed --load-path=node_modules --quiet-deps src/scss/bootstrap.scss static/css/bootstrap.css",
