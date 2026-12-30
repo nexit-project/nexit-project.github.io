@@ -1,0 +1,175 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/martian-mono';
+
+html[data-theme='dark'] {
+  --nx-black: #000;
+  --nx-panel: #101116;
+  --nx-graphite: #22232c;
+  --nx-line: #2c2e39;
+  --nx-slate: #a9acbf;
+  --nx-text: #d9dbe6;
+  --nx-white: #f3f4f9;
+  --nx-light: #ffc35c;
+
+  --ifm-color-primary: #ffc35c;
+  --ifm-color-primary-dark: #ffb63a;
+  --ifm-color-primary-darker: #ffaf29;
+  --ifm-color-primary-darkest: #f49a00;
+  --ifm-color-primary-light: #ffd07e;
+  --ifm-color-primary-lighter: #ffd78f;
+  --ifm-color-primary-lightest: #ffebc5;
+
+  --ifm-background-color: var(--nx-black);
+  --ifm-background-surface-color: var(--nx-black);
+  --ifm-navbar-background-color: var(--nx-black);
+  --ifm-footer-background-color: var(--nx-black);
+  --ifm-font-color-base: var(--nx-text);
+  --ifm-heading-color: var(--nx-white);
+  --ifm-font-family-base: 'Archivo Variable', system-ui, sans-serif;
+  --ifm-font-family-monospace: 'Martian Mono Variable', ui-monospace, monospace;
+  --ifm-heading-font-weight: 650;
+  --ifm-code-font-size: 84%;
+  --ifm-code-background: var(--nx-graphite);
+  --ifm-toc-border-color: var(--nx-line);
+  --ifm-table-border-color: var(--nx-line);
+  --ifm-table-stripe-background: transparent;
+  --ifm-hr-border-color: var(--nx-line);
+  --ifm-global-radius: 3px;
+  --ifm-code-border-radius: 3px;
+  --ifm-navbar-shadow: none;
+  --ifm-menu-color: var(--nx-slate);
+  --ifm-container-width-xl: 1240px;
+  --docusaurus-highlighted-code-line-bg: #2c2e39;
+}
+
+h1,
+h2,
+h3,
+.navbar__title {
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--nx-line);
+}
+
+.navbar__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.markdown {
+  max-width: 72ch;
+}
+
+.markdown a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.markdown code {
+  border: 0;
+}
+
+.theme-code-block {
+  border: 1px solid var(--nx-line);
+  box-shadow: none;
+}
+
+.footer {
+  border-top: 1px solid var(--nx-line);
+}
+
+.footer__copyright {
+  max-width: 76ch;
+  text-align: left;
+  color: var(--nx-slate);
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nx-light);
+  outline-offset: 3px;
+}
+
+/* Text pages from src/pages/*.md */
+.mdx-page article {
+  max-width: 72ch;
+}
+
+/* Notes in the documentation */
+.alert {
+  --ifm-alert-background-color: var(--nx-panel);
+  --ifm-alert-background-color-highlight: var(--nx-graphite);
+  --ifm-alert-foreground-color: var(--nx-text);
+  --ifm-alert-border-color: #565869;
+  --ifm-alert-shadow: none;
+}
+
+.alert--warning {
+  --ifm-alert-border-color: var(--nx-light);
+}
+
+/* Wide story pages: About and Team */
+.mdx-page--wide .col--8 {
+  --ifm-col-width: 100%;
+  max-width: 100%;
+}
+
+.mdx-page--wide article {
+  max-width: 900px;
+  margin-inline: auto;
+  padding-block: 1.5rem 3rem;
+}
+
+.mdx-page--wide h1 {
+  max-width: 17ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.mdx-page--wide article > h2 {
+  margin-top: 3.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.mdx-page--wide article > p {
+  max-width: 68ch;
+}
+
+.lead {
+  max-width: 54ch !important;
+  color: var(--nx-white);
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.small {
+  color: var(--nx-slate);
+  font-size: 0.9rem;
+}
+
+/* Diagrams */
+.docusaurus-mermaid-container {
+  margin-block: 1.5rem 2rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--nx-line);
+  border-radius: 3px;
+  background: #050506;
+}
+
+.docusaurus-mermaid-container svg {
+  display: block;
+  margin-inline: auto;
+}
+
+/* On a phone, diagrams keep a readable size and scroll sideways */
+@media (max-width: 700px) {
+  .docusaurus-mermaid-container svg {
+    min-width: 620px;
+  }
+}

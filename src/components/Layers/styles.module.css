@@ -1,0 +1,97 @@
+.wrap {
+  max-width: 620px;
+  margin-block: 2rem 2.5rem;
+}
+
+.wrap svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.layer {
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.layer[data-active='true'] {
+  transform: translateX(14px);
+}
+
+[data-motion='wait'] .layer,
+[data-motion='wait'] .call {
+  opacity: 0;
+}
+
+[data-motion='in'] .layer {
+  animation: land 800ms cubic-bezier(0.25, 1.25, 0.5, 1) calc(var(--i) * 170ms) backwards;
+}
+
+.leader {
+  fill: none;
+  stroke: #565869;
+  stroke-dasharray: 1;
+}
+
+[data-motion='in'] .leader {
+  animation: draw 500ms ease calc(900ms + var(--i) * 170ms) backwards;
+}
+
+.name {
+  fill: var(--nx-white);
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.from {
+  fill: var(--nx-slate);
+  font-size: 15px;
+}
+
+/* A program asks the kernel for something: the light goes down through the stack */
+.call {
+  fill: #fff1cf;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-motion='in'] .call {
+  animation: call 4.5s ease-in-out calc(2s + var(--n) * 1.5s) infinite;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes call {
+  0% {
+    opacity: 0;
+    transform: translateY(-288px);
+  }
+  12%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .name {
+    font-size: 25px;
+  }
+
+  .from {
+    font-size: 19px;
+  }
+}

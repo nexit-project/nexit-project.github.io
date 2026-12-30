@@ -1,0 +1,90 @@
+// Bootstrap 6 components, without the parts that clash with the Docusaurus theme.
+// Left out on purpose: reboot, grid, utilities, navbar, menu, pagination,
+// breadcrumb, alert and collapse. Docusaurus uses the same class names for its own.
+@use 'bootstrap/scss/root';
+@use 'bootstrap/scss/buttons';
+@use 'bootstrap/scss/accordion';
+@use 'bootstrap/scss/avatar';
+@use 'bootstrap/scss/badge';
+@use 'bootstrap/scss/card';
+@use 'bootstrap/scss/chip';
+@use 'bootstrap/scss/dialog';
+@use 'bootstrap/scss/drawer';
+@use 'bootstrap/scss/list-group';
+@use 'bootstrap/scss/nav';
+@use 'bootstrap/scss/placeholder';
+@use 'bootstrap/scss/progress';
+@use 'bootstrap/scss/spinner';
+@use 'bootstrap/scss/stepper';
+@use 'bootstrap/scss/toasts';
+@use 'bootstrap/scss/tooltip';
+@use 'bootstrap/scss/helpers/theme-colors';
+
+// The one rule from reboot that the components need
+@layer reboot {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+// Docusaurus also styles .card and .badge. Add the "bs" class to use Bootstrap's version.
+.card.bs,
+.badge.bs {
+  all: revert-layer;
+}
+
+// Docusaurus colors every link. Let Bootstrap decide for links that look like buttons.
+a:is(.btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  &,
+  &:hover {
+    color: revert-layer;
+    text-decoration: revert-layer;
+  }
+}
+
+.nav-link,
+[class*='btn-'] {
+  font-family: inherit;
+}
+
+// nexit colors on Bootstrap tokens
+:root {
+  color-scheme: dark;
+
+  --body-font-family: var(--ifm-font-family-base);
+  --font-mono: var(--ifm-font-family-monospace);
+
+  --bg-body: #000;
+  --bg-1: #101116;
+  --bg-2: #191a21;
+  --bg-3: #22232c;
+  --bg-4: #2c2e39;
+  --fg-body: #f3f4f9;
+  --fg-1: #f3f4f9;
+  --fg-2: #d9dbe6;
+  --fg-3: #a9acbf;
+  --border-color: #2c2e39;
+  --radius-5: 3px;
+  --radius-7: 3px;
+
+  --primary-base: #ffc35c;
+  --primary-bg: #ffc35c;
+  --primary-contrast: #1a1206;
+  --primary-fg: #ffc35c;
+  --primary-fg-emphasis: #ffe2a6;
+  --primary-bg-subtle: #2a1c0b;
+  --primary-bg-muted: #4a3011;
+  --primary-border: #b96a28;
+  --primary-focus-ring: #ffc35c;
+
+  --secondary-fg: #f3f4f9;
+  --secondary-border: #565869;
+  --secondary-bg: #2c2e39;
+  --secondary-contrast: #f3f4f9;
+}
+
+.btn-lg {
+  --btn-font-weight: 650;
+}

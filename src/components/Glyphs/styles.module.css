@@ -1,0 +1,85 @@
+.glyph {
+  display: block;
+  width: 120px;
+  height: 100px;
+  margin-bottom: 1.25rem;
+  overflow: visible;
+}
+
+.slab {
+  animation: settle 4.5s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 140ms) infinite;
+}
+
+@keyframes settle {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(calc((var(--i) - 1) * -11px));
+  }
+}
+
+.branch {
+  stroke-dasharray: 1;
+  animation: draw 5s ease-in-out infinite;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  35%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+.along {
+  offset-path: path('M6 72H66C78 72 74 30 88 30H114');
+  offset-distance: 58%;
+  animation: travel 5s ease-in-out infinite;
+}
+
+@keyframes travel {
+  0%,
+  15% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.box {
+  animation: drop 5s cubic-bezier(0.3, 1.3, 0.6, 1) calc(var(--i) * 180ms) infinite;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+  14%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

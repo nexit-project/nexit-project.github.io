@@ -1,0 +1,148 @@
+.button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--nx-light);
+  outline-offset: 12px;
+}
+
+.cube {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.top,
+.left,
+.right,
+.doorway {
+  pointer-events: auto;
+}
+
+/* The three faces slide together */
+.top {
+  animation: from-top 900ms cubic-bezier(0.2, 0.9, 0.25, 1) 100ms backwards;
+}
+
+.left {
+  animation: from-left 900ms cubic-bezier(0.2, 0.9, 0.25, 1) 220ms backwards;
+}
+
+.right {
+  animation: from-right 900ms cubic-bezier(0.2, 0.9, 0.25, 1) 340ms backwards;
+}
+
+.edges {
+  animation: appear 500ms ease 1100ms backwards;
+}
+
+.doorway {
+  animation: appear 300ms ease 950ms backwards;
+}
+
+/* The door lifts, then the light runs out from the edge of the cube */
+.door {
+  transform: translateY(-158px);
+  transition: transform 700ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.beam {
+  opacity: 0.8;
+  pointer-events: none;
+  clip-path: polygon(84.61% 0%, 100% 15.38%, 15.38% 100%, 0% 84.61%);
+  transition: clip-path 800ms cubic-bezier(0.3, 0, 0.1, 1) 250ms;
+}
+
+[data-door='auto'] .door {
+  animation: lift 1000ms cubic-bezier(0.6, 0, 0.2, 1) 1250ms backwards;
+}
+
+[data-door='auto'] .beam {
+  animation: run-out 1500ms cubic-bezier(0.2, 0.6, 0.1, 1) 1600ms backwards;
+}
+
+[data-door='closed'] .door {
+  transform: none;
+  transition-delay: 250ms;
+}
+
+[data-door='closed'] .beam {
+  clip-path: polygon(84.61% 0%, 100% 15.38%, 100% 15.38%, 84.61% 0%);
+  transition-delay: 0ms;
+}
+
+.dust {
+  fill: #fff1cf;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.dust circle {
+  opacity: 0;
+  animation: drift 6s linear infinite;
+}
+
+[data-door='closed'] .dust {
+  opacity: 0;
+}
+
+@keyframes from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translate(-70px, 40px);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translate(70px, 40px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes run-out {
+  from {
+    clip-path: polygon(84.61% 0%, 100% 15.38%, 100% 15.38%, 84.61% 0%);
+  }
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-235px, 112px);
+  }
+}
