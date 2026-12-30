@@ -1,0 +1,8 @@
+{
+  // Only for the editor and "npm run typecheck". Docusaurus compiles the site by itself.
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "strict": true
+  },
+  "exclude": [".docusaurus", "build", "node_modules"]
+}
